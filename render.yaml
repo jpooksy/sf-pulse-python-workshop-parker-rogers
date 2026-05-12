@@ -1,5 +1,5 @@
 projects:
-  - name: sf-pulse-python
+  - name: sf-pulse-python-workshop-parker-rogers
     environments:
       - name: production
         databases:
