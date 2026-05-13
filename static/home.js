@@ -8,6 +8,12 @@
   const tabs = document.querySelectorAll('[data-tab]')
   const panels = document.querySelectorAll('.panel')
 
+  function syncTabClass(name) {
+    const root = document.querySelector('.page')
+    if (!root) return
+    root.classList.toggle('eventsActive', name === 'events')
+  }
+
   function showPanel(name) {
     for (const p of panels) {
       const isMatch = p.id === name
@@ -17,11 +23,12 @@
     for (const t of tabs) {
       t.classList.toggle('tabActive', t.dataset.tab === name)
     }
+    syncTabClass(name)
   }
 
   function activatePanelFromHash() {
     const hash = (window.location.hash || '#restaurants').replace('#', '')
-    showPanel(['restaurants', 'diagram'].includes(hash) ? hash : 'restaurants')
+    showPanel(['restaurants', 'events', 'diagram'].includes(hash) ? hash : 'restaurants')
   }
 
   for (const t of tabs) {
@@ -52,6 +59,7 @@
     if (typeof EventSource === 'undefined') return
     source = new EventSource('/api/events-stream')
     source.addEventListener('restaurants', (ev) => onCollectionUpdate('restaurants', ev))
+    source.addEventListener('events', (ev) => onCollectionUpdate('events', ev))
     source.addEventListener('error', () => {
       // Browser auto-reconnects; nothing to do.
     })

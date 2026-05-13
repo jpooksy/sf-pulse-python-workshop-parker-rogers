@@ -4,7 +4,7 @@ Guidance for AI agents (and humans) working in this codebase.
 
 ## What this is
 
-SF Pulse Python is a FastAPI port of the original TypeScript app at [`render-examples/sf-pulse-ts`](https://github.com/render-examples/sf-pulse-ts). It tracks SF restaurant openings.
+SF Pulse Python is a FastAPI port of the original TypeScript app at [`render-examples/sf-pulse-ts`](https://github.com/render-examples/sf-pulse-ts). It tracks SF restaurant openings and local events.
 
 This repo is also a GitHub template for the **Should Agents Be Durable?** workshop at AI Council. Workshop attendees extend the durable Render Workflows pipeline with an SF events feature. The implementation spec for that exercise lives in [`demo_prompt.md`](demo_prompt.md); follow it verbatim when asked to "add the Events feature."
 
@@ -67,7 +67,7 @@ For a deeper "why each component exists" walkthrough plus the daily-refresh sequ
 
 ## Storage layer
 
-`app.storage` accepts an optional `pool` keyword argument on every function for test injection. ON CONFLICT upserts use `identity_key` (restaurants) to prevent duplicates.
+`app.storage` accepts an optional `pool` keyword argument on every function for test injection. ON CONFLICT upserts use `identity_key` (restaurants) and `dedupe_key` (events) to prevent duplicates.
 
 ## Migrations
 

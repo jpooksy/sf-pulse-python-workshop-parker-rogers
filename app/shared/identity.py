@@ -1,6 +1,8 @@
-"""Identity-key builder — port of shared/restaurant-identity.ts."""
+"""Identity-key builders — port of shared/restaurant-identity.ts + event identity."""
 
 from __future__ import annotations
+
+from app.shared.dates import normalize_date_text
 
 
 def _normalize_part(value: str | None) -> str:
@@ -12,3 +14,13 @@ def build_restaurant_identity_key(
 ) -> str:
     secondary = _normalize_part(address) or _normalize_part(neighborhood)
     return f"{_normalize_part(name)}|{secondary}"
+
+
+def build_event_identity_key(*, title: str, location: str, date_text: str) -> str:
+    return "|".join(
+        [
+            _normalize_part(title),
+            _normalize_part(location),
+            _normalize_part(normalize_date_text(date_text)),
+        ]
+    )
